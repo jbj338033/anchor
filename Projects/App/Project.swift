@@ -10,7 +10,10 @@ let project = Project(
             product: .app,
             bundleId: "kr.jmo.anchor",
             deploymentTargets: .macOS("14.0"),
-            infoPlist: .default,
+            infoPlist: .extendingDefault(with: [
+                "LSUIElement": true,
+                "CFBundleDisplayName": "Anchor"
+            ]),
             sources: ["Sources/**"],
             resources: ["Resources/**"],
             dependencies: [
