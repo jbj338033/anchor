@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode
+xcuserdata/
+*.xcodeproj
+*.xcworkspace
+build/
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+
+# Tuist
+Derived/
+graph.dot
+Tuist/.build
+.sisyphus/
