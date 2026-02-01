@@ -12,7 +12,7 @@ struct AnchorApp: App {
     }
     
     var body: some Scene {
-        MenuBarExtra("Anchor", systemImage: "anchor") {
+        MenuBarExtra("Anchor", systemImage: "wrench.and.screwdriver") {
             MenuBarView()
                 .environment(registry)
         }
