@@ -2,35 +2,31 @@ import SwiftUI
 import CommonInterface
 import Common
 
-struct MenuBarView: View {
+struct MenuBarContent: View {
     @Environment(FeatureRegistry.self) var registry
     
     var body: some View {
-        VStack(spacing: 0) {
-            if registry.features.isEmpty {
-                Text("No features installed")
-                    .foregroundStyle(.secondary)
-                    .padding()
-            } else {
-                ForEach(registry.features, id: \.id) { feature in
-                    Text(feature.name)
-                        .padding(.horizontal)
+        if registry.features.isEmpty {
+            Text("No features installed")
+                .foregroundStyle(.secondary)
+        } else {
+            ForEach(registry.features, id: \.id) { feature in
+                ForEach(feature.menuItems.indices, id: \.self) { index in
+                    feature.menuItems[index]
                 }
             }
-            
-            Divider()
-            
-            SettingsLink {
-                Text("Settings...")
-            }
-            .keyboardShortcut(",", modifiers: .command)
-            
-            Button("Quit Anchor") {
-                NSApplication.shared.terminate(nil)
-            }
-            .keyboardShortcut("q", modifiers: .command)
         }
-        .frame(width: 280)
-        .padding(.vertical, 8)
+        
+        Divider()
+        
+        SettingsLink {
+            Text("Settings...")
+        }
+        .keyboardShortcut(",", modifiers: .command)
+        
+        Button("Quit Anchor") {
+            NSApplication.shared.terminate(nil)
+        }
+        .keyboardShortcut("q", modifiers: .command)
     }
 }
