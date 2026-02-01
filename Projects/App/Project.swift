@@ -19,7 +19,8 @@ let project = Project(
             dependencies: [
                 .project(target: "CommonInterface", path: "../Core/Common"),
                 .project(target: "Common", path: "../Core/Common"),
-                .project(target: "DesignSystemInterface", path: "../Core/DesignSystem")
+                .project(target: "DesignSystemInterface", path: "../Core/DesignSystem"),
+                .project(target: "Settings", path: "../Features/Settings")
             ]
         )
     ]
