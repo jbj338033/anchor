@@ -20,8 +20,8 @@ struct MenuBarView: View {
             
             Divider()
             
-            Button("Settings...") {
-                openSettings()
+            SettingsLink {
+                Text("Settings...")
             }
             .keyboardShortcut(",", modifiers: .command)
             
@@ -32,10 +32,5 @@ struct MenuBarView: View {
         }
         .frame(width: 280)
         .padding(.vertical, 8)
-    }
-    
-    private func openSettings() {
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-        NSApp.activate(ignoringOtherApps: true)
     }
 }
