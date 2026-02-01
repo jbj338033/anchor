@@ -1,10 +1,21 @@
 import SwiftUI
+import CommonInterface
+import Common
 
 @main
 struct AnchorApp: App {
+    @State private var registry = FeatureRegistry()
+    
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("Anchor", systemImage: "anchor") {
+            MenuBarView()
+                .environment(registry)
+        }
+        .menuBarExtraStyle(.window)
+        
+        Settings {
+            SettingsView()
+                .environment(registry)
         }
     }
 }
